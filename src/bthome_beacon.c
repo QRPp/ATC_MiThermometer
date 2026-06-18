@@ -132,7 +132,7 @@ static u32 set_bthome_data2(padv_bthome_data2_t p) {
 #endif
 #endif
 #if (DEV_SERVICES & SERVICE_RDS)
-		p->o1_id = BtHomeID_opened; //0x11
+		p->o1_id = BtHomeID_motion; //0x21
 		p->opened1 = trg.flg.rds1_input;
 #ifdef GPIO_RDS2
 		p->o2_id = BtHomeID_opened; //0x11
@@ -267,7 +267,7 @@ void bthome_event_beacon(u8 n) {
 	p->pid = (u8)adv_buf.send_count;
 	p->head.size = sizeof(adv_bthome_ns_ev1_t) - sizeof(p->head.size);
 
-	p->data.o1_id = BtHomeID_opened;
+	p->data.o1_id = BtHomeID_motion;
 	p->data.opened1 = trg.flg.rds1_input;
 #ifdef GPIO_RDS2
 	p->data.o2_id = BtHomeID_opened;
@@ -284,7 +284,7 @@ _attribute_ram_code_ __attribute__((optimize("-Os")))
 void bthome_encrypt_event_beacon(u8 n) {
 	u8 buf[16];
 	padv_bthome_event1_t p = (padv_bthome_event1_t)&buf;
-	p->o1_id = BtHomeID_opened;
+	p->o1_id = BtHomeID_motion;
 	p->opened1 = trg.flg.rds1_input;
 #ifdef GPIO_RDS2
 	p->o2_id = BtHomeID_opened;

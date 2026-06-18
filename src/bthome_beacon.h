@@ -236,7 +236,7 @@ typedef struct __attribute__((packed)) _adv_bthome_data2_t {
 #endif
 #endif
 #if (DEV_SERVICES & SERVICE_RDS)
-	u8	o1_id;	// = BtHomeID_opened 0x11
+	u8	o1_id;	// = BtHomeID_motion 0x21
 	u8	opened1;
 #ifdef GPIO_RDS2
 	u8	o2_id;	// = BtHomeID_opened
@@ -263,7 +263,7 @@ typedef struct __attribute__((packed)) _adv_bthome_data2_t {
 } adv_bthome_data2_t, * padv_bthome_data2_t; // max 15 bytes!
 
 typedef struct __attribute__((packed)) _adv_bthome_event1_t {
-	u8	o1_id;	// = BtHomeID_opened ?
+	u8	o1_id;	// = BtHomeID_motion ?
 	u8	opened1;
 #ifdef GPIO_RDS2
 	u8	o2_id;	// = BtHomeID_opened ?
