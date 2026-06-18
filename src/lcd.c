@@ -94,10 +94,6 @@ void lcd(void) {
 	if (show_ext && (lcd_flg.show_stage & 2)) { // show ext data
 		if (lcd_flg.show_stage & 1) { // stage blinking or show battery or clock
 			if (cfg.flg.show_batt_enabled
-#if	(DEVICE_TYPE == DEVICE_CGG1) || (DEVICE_TYPE == DEVICE_CGDK2) || (DEVICE_TYPE == DEVICE_LYWSD02MMC)
-#else
-				|| measured_data.battery_level <= 5
-#endif
 				) { // Battery
 #if	(SHOW_SMILEY)
 				show_smiley(0); // stage show battery
@@ -155,11 +151,6 @@ void lcd(void) {
 			}
 #endif
 			if (cfg.flg.show_batt_enabled
-#if	(DEVICE_TYPE == DEVICE_CGG1) || (DEVICE_TYPE == DEVICE_CGDK2) || (DEVICE_TYPE == DEVICE_LKTMZL02) || (DEVICE_TYPE == DEVICE_LYWSD02MMC)
-
-#else
-				|| measured_data.battery_level <= 5
-#endif
 				) { // Battery
 #if	(SHOW_SMILEY)
 				show_smiley(0); // stage show battery
@@ -211,7 +202,7 @@ void lcd(void) {
 #if	(DEVICE_TYPE == DEVICE_LKTMZL02)
 			show_battery_symbol(!cfg.flg.show_batt_enabled);
 #else
-			show_battery_symbol(0);
+			show_battery_symbol(measured_data.battery_level <= 5);
 #endif
 			show_small_number(measured_data.humi_x1, 1);
 #endif
