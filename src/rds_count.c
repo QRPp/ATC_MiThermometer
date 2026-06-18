@@ -62,7 +62,9 @@ void rds_init(void) {
 			trg.rds.rs1_invert = 1;
 #endif
 #if !USE_SENSOR_XBR818
+#if 0  // aw: RDS pin pulling should feckin' be configurable.
 		rds1_input_on();
+#endif
 #endif
 	} else
 		cpu_set_gpio_wakeup(GPIO_RDS1, Level_Low, 0);  // pad wakeup deepsleep disable
