@@ -34,6 +34,21 @@ extern u8 app_adv_set_param[];
 
 RAM	rds_count_t rds;		// Reed switch pulse counter
 
+#ifdef GPIO_RDS1
+_attribute_ram_code_
+u8 get_rds1_input(void) {
+	u8 r = BM_IS_SET(reg_gpio_in(GPIO_RDS1), GPIO_RDS1 & 0xff)? 1 : 0;
+	r ^= trg.rds.rs1_invert;
+	if (trg.rds_time_report) {
+		if (r)
+			rds.report_tick = wrk.utc_time_sec + trg.rds_time_report;
+		else
+			r = wrk.utc_time_sec <= rds.report_tick;
+	}
+	return r;
+}
+#endif
+
 _attribute_ram_code_
 void rds_input_off(void) {
 	if (trg.rds.type1 == RDS_NONE) {
@@ -294,11 +309,6 @@ void rds_task(void) {
 #ifdef GPIO_RDS2
 	}
 #endif
-	if (trg.rds_time_report
-			&& wrk.utc_time_sec - rds.report_tick > trg.rds_time_report) {
-		rds.event = trg.rds.type1;
-		rds.report_tick = wrk.utc_time_sec;
-	}
 	if (rds.event != RDS_NONE) {
 		if(wrk.ble_connected) {
 			if (rds.event == RDS_SWITCH) { // switch mode

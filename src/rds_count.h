@@ -50,12 +50,7 @@ typedef struct _rds_count_t {
 extern rds_count_t rds;		// Reed switch pulse counter
 
 #ifdef GPIO_RDS1
-static inline u8 get_rds1_input(void) {
-	u8 r = BM_IS_SET(reg_gpio_in(GPIO_RDS1), GPIO_RDS1 & 0xff)? 1 : 0;
-	if(trg.rds.rs1_invert)
-		r ^= 1;
-	return r;
-}
+u8 get_rds1_input(void);
 
 static inline void rds1_input_on(void) {
 	gpio_setup_up_down_resistor(GPIO_RDS1, RDS1_PULLUP);
